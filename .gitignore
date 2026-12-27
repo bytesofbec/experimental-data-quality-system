@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.venv_fresh/
+venv/
+*.py[cod]
+*.zip
+.env
+.streamlit/secrets.toml
+.DS_Store
+.vscode/
+.idea/
+outputs/charts/*.html
+experimental-data-quality/

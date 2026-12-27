@@ -1,0 +1,10 @@
+Sample dataset quality summary
+==============================
+total_records: 26
+valid_readings: 22
+records_needing_review: 4
+missing_values: 1
+duplicate_records: 1
+potentially_invalid_measurements: 2
+
+Note: issue counts can overlap; the original CSV is unchanged.

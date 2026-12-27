@@ -1,0 +1,46 @@
+Hatchrix Technical Assessment — Test Report
+===========================================
+
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/experimental-data-quality
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+[1mcollecting ... [0mcollected 13 items
+
+tests/test_analyzer.py::test_split_records [32mPASSED[0m[32m                        [  7%][0m
+tests/test_analyzer.py::test_statistics_exclude_flagged_values [32mPASSED[0m[32m    [ 15%][0m
+tests/test_analyzer.py::test_outlier_flag_is_informational [32mPASSED[0m[32m        [ 23%][0m
+tests/test_data_loader.py::test_load_valid_csv [32mPASSED[0m[32m                    [ 30%][0m
+tests/test_data_loader.py::test_empty_csv_raises [32mPASSED[0m[32m                  [ 38%][0m
+tests/test_data_loader.py::test_incorrect_columns_raise [32mPASSED[0m[32m           [ 46%][0m
+tests/test_validator.py::test_missing_temperature_flagged [32mPASSED[0m[32m         [ 53%][0m
+tests/test_validator.py::test_duplicate_record_flagged [32mPASSED[0m[32m            [ 61%][0m
+tests/test_validator.py::test_negative_temperature_flagged [32mPASSED[0m[32m        [ 69%][0m
+tests/test_validator.py::test_above_range_temperature_flagged [32mPASSED[0m[32m     [ 76%][0m
+tests/test_validator.py::test_all_valid_measurements [32mPASSED[0m[32m              [ 84%][0m
+tests/test_validator.py::test_original_dataframe_is_not_modified [32mPASSED[0m[32m  [ 92%][0m
+tests/test_validator.py::test_summary_counts [32mPASSED[0m[32m                      [100%][0m
+
+[33m=============================== warnings summary ===============================[0m
+../../../opt/pyvenv/lib/python3.13/site-packages/_pytest/cacheprovider.py:475
+  /opt/pyvenv/lib/python3.13/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: cache could not write path /mnt/data/experimental-data-quality/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/mnt/data/experimental-data-quality/.pytest_cache/v/cache/nodeids'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[33m======================== [32m13 passed[0m, [33m[1m1 warning[0m[33m in 0.07s[0m[33m =========================[0m
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+Exit code: 0
